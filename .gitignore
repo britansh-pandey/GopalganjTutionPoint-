@@ -1,0 +1,14 @@
+# Dependencies & builds
+frontend/node_modules/
+frontend/dist/
+backend/target/
+
+# Local H2 database files
+data/
+backend/data/
+
+# Environment & IDE files
+.env
+.vscode/
+.idea/
+*.log
