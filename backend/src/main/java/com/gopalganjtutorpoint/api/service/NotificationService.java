@@ -2,13 +2,11 @@ package com.gopalganjtutorpoint.api.service;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.mail.SimpleMailMessage;
-import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 
+import java.util.List;
 import java.util.Map;
 
 @Service
@@ -16,11 +14,16 @@ public class NotificationService {
 
     private static final Logger log = LoggerFactory.getLogger(NotificationService.class);
 
-    private final ObjectProvider<JavaMailSender> mailSenderProvider;
     private final RestClient restClient;
 
     @Value("${app.alerts.owner-email:}")
     private String ownerEmail;
+
+    @Value("${app.alerts.brevo.api-key:}")
+    private String brevoApiKey;
+
+    @Value("${app.alerts.brevo.sender-email:}")
+    private String brevoSenderEmail;
 
     @Value("${app.alerts.telegram.bot-token:}")
     private String telegramBotToken;
@@ -28,15 +31,14 @@ public class NotificationService {
     @Value("${app.alerts.telegram.chat-id:}")
     private String telegramChatId;
 
-    public NotificationService(ObjectProvider<JavaMailSender> mailSenderProvider) {
-        this.mailSenderProvider = mailSenderProvider;
+    public NotificationService() {
         this.restClient = RestClient.create();
     }
 
     public void notifyOwner(String subject, String messageBody) {
         log.info("[OWNER ALERT] {} -> {}", subject, messageBody);
         sendTelegramAlert(subject + "\n" + messageBody);
-        sendEmailAlert(subject, messageBody);
+        sendBrevoEmailAlert(subject, messageBody);
     }
 
     private void sendTelegramAlert(String text) {
@@ -56,20 +58,31 @@ public class NotificationService {
         }
     }
 
-    private void sendEmailAlert(String subject, String body) {
-        JavaMailSender mailSender = mailSenderProvider.getIfAvailable();
-        if (mailSender == null || ownerEmail == null || ownerEmail.isBlank()) {
+    private void sendBrevoEmailAlert(String subject, String body) {
+        if (brevoApiKey == null || brevoApiKey.isBlank()
+                || ownerEmail == null || ownerEmail.isBlank()) {
             return;
         }
+        String sender = (brevoSenderEmail != null && !brevoSenderEmail.isBlank())
+                ? brevoSenderEmail
+                : ownerEmail;
         try {
-            SimpleMailMessage message = new SimpleMailMessage();
-            message.setTo(ownerEmail);
-            message.setSubject("[Gopalganj Tutor Point] " + subject);
-            message.setText(body);
-            mailSender.send(message);
-            log.info("Email alert sent to: {}", ownerEmail);
+            Map<String, Object> payload = Map.of(
+                    "sender", Map.of("name", "Gopalganj Tutor Point", "email", sender),
+                    "to", List.of(Map.of("email", ownerEmail)),
+                    "subject", "[Gopalganj Tutor Point] " + subject,
+                    "textContent", body
+            );
+            restClient.post()
+                    .uri("https://api.brevo.com/v3/smtp/email")
+                    .header("api-key", brevoApiKey)
+                    .header("Content-Type", "application/json")
+                    .body(payload)
+                    .retrieve()
+                    .toBodilessEntity();
+            log.info("Email alert sent via Brevo to {}", ownerEmail);
         } catch (Exception ex) {
-            log.warn("Failed to send email alert: {}", ex.getMessage());
+            log.warn("Failed to send Brevo email alert: {}", ex.getMessage());
         }
     }
 }
