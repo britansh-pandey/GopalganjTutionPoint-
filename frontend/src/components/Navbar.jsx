@@ -3,6 +3,9 @@ import {
   CalendarCheck,
   Check,
   GraduationCap,
+  LayoutDashboard,
+  LogIn,
+  LogOut,
   Menu,
   Phone,
   Sparkles,
@@ -11,7 +14,8 @@ import {
   X,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 import { CONTACT_INFO } from '../data/content';
 
 const NAV_ITEMS = [
@@ -25,6 +29,8 @@ const NAV_ITEMS = [
 export default function Navbar({ onBookDemo }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const { isAuthenticated, name, role, dashboardPath, logout } = useAuth();
+  const navigate = useNavigate();
 
   const closeDrawer = () => setMobileOpen(false);
 
@@ -43,6 +49,12 @@ export default function Navbar({ onBookDemo }) {
     }
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
+  };
+
+  const handleLogout = () => {
+    closeDrawer();
+    logout();
+    navigate('/login');
   };
 
   return (
@@ -105,6 +117,35 @@ export default function Navbar({ onBookDemo }) {
         </div>
 
         <div className="sidebar-bottom">
+          <div className="sidebar-auth-block">
+            {isAuthenticated ? (
+              <>
+                <div className="user-session-pill">
+                  <span>{name || 'User'}</span>
+                  <span className="role-badge">{role}</span>
+                </div>
+                <Link to={dashboardPath} className="btn-session-link" onClick={closeDrawer}>
+                  <LayoutDashboard size={14} />
+                  <span>Go to Dashboard</span>
+                </Link>
+                <button type="button" className="btn-session-link" onClick={handleLogout}>
+                  <LogOut size={14} />
+                  <span>Logout</span>
+                </button>
+              </>
+            ) : (
+              <Link
+                to="/login"
+                className="btn-portal-login"
+                data-testid="sidebar-login-btn"
+                onClick={closeDrawer}
+              >
+                <LogIn size={15} />
+                <span>Login / User Portal</span>
+              </Link>
+            )}
+          </div>
+
           {copied && (
             <div className="sidebar-toast" role="status">
               <Check size={13} />
