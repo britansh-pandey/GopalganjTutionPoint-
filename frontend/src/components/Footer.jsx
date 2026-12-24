@@ -17,13 +17,12 @@ export default function Footer({ onRequestCallback }) {
               </div>
             </div>
             <p className="footer-brand-desc">
-              Gopalganj&apos;s premier home tuition &amp; personalized academic mentorship network (
-              {CONTACT_INFO.handle}) pairing expert educators with discerning families for
-              conceptual clarity and board exam excellence.
+              {CONTACT_INFO.brandName} ({CONTACT_INFO.tagline}) — Special Batch for Navodaya, CHS
+              &amp; Sainik School entrance exams. Max 20 students per batch.
             </p>
             <span className="footer-verified-badge">
               <ShieldCheck size={14} />
-              <span>100% Police &amp; Degree Verified</span>
+              <span>3 Days Free Demo • ₹200 Reg.</span>
             </span>
           </div>
 

@@ -70,7 +70,7 @@ export default function InquiryModal({ mode, onClose }) {
         </h3>
         <p className="modal-sub">
           {isTeacher
-            ? 'Apply to teach with Gopalganj Tutor Point (Perfect House of Learning).'
+            ? 'Apply to teach with Perfect House of Learning (Coaching Institute + Home Tuition).'
             : 'Leave your details and our academic concierge will call you back within 15 minutes.'}
         </p>
 

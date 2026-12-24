@@ -1,12 +1,14 @@
 export const CONTACT_INFO = {
-  brandName: 'Gopalganj Tutor Point',
-  tagline: 'PERFECT HOUSE OF LEARNING',
-  handle: '@gopalganjtutorpoint',
+  brandName: 'Perfect House of Learning',
+  tagline: 'Coaching Institute + Home Tuition',
+  handle: '@perfecthouseoflearning',
   phoneDisplay: '+91 92343 66586',
   phoneRaw: '9234366586',
   whatsappUrl: 'https://wa.me/919234366586',
-  location: 'Gopalganj, Bihar',
-  hours: 'Mon - Sun: 8:00 AM - 9:00 PM IST',
+  location: 'Opposite side of Kailash Hotel, beside Shiv Mandir, Gopalganj – 841428',
+  hours: 'Mon–Sat Classes • Weekly Test on Sunday',
+  specialBatch: 'Special Batch: Navodaya, CHS & Sainik School Entrance Exams',
+  registrationFee: '₹200 (One-Time Registration Fee)',
 };
 
 export const CURRICULUM_BOARDS = [
@@ -14,68 +16,62 @@ export const CURRICULUM_BOARDS = [
     id: 'cbse',
     label: 'CBSE',
     badge: 'Classes 1–12',
-    description: 'NCERT mastery, concept building & Board Exam test series for Classes 1–12.',
-    subjects: ['Mathematics', 'Physics & Chemistry', 'English', 'Social Studies'],
+    description: 'NCERT mastery, concept building & Weekly Sunday Test series for Classes 1–12.',
+    subjects: ['Maths', 'Science', 'Social Studies', 'English'],
   },
   {
     id: 'icse',
     label: 'ICSE / ISC',
     badge: 'Analytical Track',
-    description: 'In-depth analytical Maths, Sciences & English Literature mentoring.',
-    subjects: ['Pure Maths', 'Physics & Bio', 'Literature', 'Computer Apps'],
-  },
-  {
-    id: 'ib',
-    label: 'IB / IGCSE',
-    badge: 'Global Rubrics',
-    description: 'Inquiry-led Cambridge & IB DP tutoring tailored to international rubrics.',
-    subjects: ['AA / AI Maths', 'Sciences HL/SL', 'TOK & IA Prep', 'Economics'],
+    description: 'In-depth analytical Maths, Science, Social Studies & English mentoring.',
+    subjects: ['Maths', 'Science', 'Social Studies', 'English'],
   },
   {
     id: 'state',
     label: 'State Board',
     badge: 'Bilingual Clarity',
     description: 'Structured Bihar & State Board syllabus coverage with bilingual clarity.',
-    subjects: ['Ganit & Vigyan', 'English & Hindi', 'Board Model Papers', 'Revision'],
+    subjects: ['Maths', 'Science', 'Social Studies', 'English'],
   },
   {
-    id: 'neet-jee',
-    label: 'NEET / JEE Foundation',
-    badge: 'Competitive Edge',
-    description: 'Early competitive problem-solving and Olympiad readiness from Class 8 onwards.',
-    subjects: ['Mechanics & Optics', 'Organic & Physical', 'Calculus Prep', 'Olympiads'],
+    id: 'entrance',
+    label: 'Navodaya / CHS / Sainik',
+    badge: 'Special Batch',
+    description:
+      'Dedicated special batch preparing students for Navodaya Vidyalaya, CHS & Sainik School entrance exams.',
+    subjects: ['Maths', 'Science', 'Social Studies', 'English'],
   },
 ];
 
 export const TRUST_PILLS = [
-  { id: 'verified', icon: 'shield', text: '100% ID, Degree & Police Verified' },
-  { id: 'trial', icon: 'target', text: '₹99 In-Home Trial Session' },
-  { id: 'replacement', icon: 'refresh', text: '7-Day Free Replacement' },
+  { id: 'demo', icon: 'target', text: '3 Days Free Demo Classes' },
+  { id: 'batch', icon: 'shield', text: 'Max 20 Students per Batch' },
+  { id: 'tests', icon: 'refresh', text: 'Weekly Test on Sunday' },
 ];
 
 export const HERO_STATS = [
   {
-    value: '4,200+',
-    label: 'Students Mentored',
-    sublabel: 'Across Gopalganj & Metro Hubs',
+    value: '3 Days',
+    label: 'Free Demo Classes',
+    sublabel: 'Try Before You Enroll',
     tone: 'gold',
   },
   {
-    value: '98.4%',
-    label: 'Board Score Jump',
-    sublabel: 'Min +18% in Term 2',
+    value: '20 Only',
+    label: 'Students per Batch',
+    sublabel: 'Focused Personal Attention',
     tone: 'mint',
   },
   {
-    value: '1,200+',
-    label: 'Verified Tutors',
-    sublabel: 'Top 1% Acceptance Rate',
+    value: 'Sun Test',
+    label: 'Weekly Evaluation',
+    sublabel: 'Mon–Sat Regular Classes',
     tone: 'white',
   },
   {
-    value: '18 Min',
-    label: 'Avg Matching Speed',
-    sublabel: 'Dedicated Concierge Desk',
+    value: '₹200',
+    label: 'One-Time Registration',
+    sublabel: 'Coaching + Home Tuition',
     tone: 'gold',
   },
 ];
@@ -83,57 +79,57 @@ export const HERO_STATS = [
 export const HOW_IT_WORKS = [
   {
     step: '01',
-    title: '₹99 Diagnostic Home Demo',
+    title: '3 Days Free Demo Classes',
     description:
-      'We evaluate your child’s conceptual gaps, learning pace, and board syllabus alignment in a 1-on-1 in-home trial.',
+      'Experience our teaching style in person (Coaching Institute or Home Tuition) with zero obligation for 3 full days.',
   },
   {
     step: '02',
-    title: 'Top 1% Mentor Matched',
+    title: 'Small Batch (20 Only) or 1-on-1',
     description:
-      'Within 2 hours, our academic concierge assigns a police-verified, degree-audited specialist matched to your locality.',
+      'Enroll with a ₹200 one-time registration fee into focused Mon–Sat classes covering Maths, Science, Social Studies & English.',
   },
   {
     step: '03',
-    title: 'Weekly Parent Progress Audits',
+    title: 'Weekly Sunday Test & Review',
     description:
-      'Receive structured test scores, attendance logs, and monthly founder-reviewed growth reports right on WhatsApp.',
+      'Every Sunday features a structured test with progress tracking for parents and targeted doubt clearing.',
   },
 ];
 
 export const FOUNDER_PROFILE = {
   badge: 'FOUNDER & LEAD EDUCATOR',
-  sectionTitle: 'Meet Your Dedicated Mentor: Sanjeev Kumar Ray',
+  sectionTitle: 'Meet Your Dedicated Mentor: Sanjeev Sir',
   sectionSubtitle:
-    'Committed to nurturing conceptual clarity, discipline, and outstanding academic performance through personalized 1-on-1 guidance at your home.',
-  eyebrow: 'PERSONALIZED HOME MENTORSHIP',
-  name: 'Sanjeev Kumar Ray',
-  role: 'Founder & Principal Academic Mentor',
+    'Committed to nurturing conceptual clarity, discipline, and outstanding academic performance through Coaching Institute & Home Tuition in Gopalganj.',
+  eyebrow: 'B.TECH MECHANICAL ENG. • COACHING + HOME TUITION',
+  name: 'Sanjeev Sir (Sanjeev Kumar Ray)',
+  role: 'Founder & Principal Mentor — B.Tech Mechanical Eng.',
   quote:
-    '“Every child has untapped brilliance—when root-cause concepts are taught with patience and structure, board excellence becomes effortless.”',
-  bio: 'Empowering students through tailored pedagogical methods, patience, and rigorous continuous evaluation. Focusing on root-cause conceptual clarity rather than rote memorization, helping each learner unlock their highest academic and competitive potential.',
+    '“Every child has untapped brilliance—when root-cause concepts are taught with patience and structure, board and entrance exam excellence becomes effortless.”',
+  bio: 'Empowering students through tailored pedagogical methods, patience, and weekly Sunday evaluations. Focusing on root-cause conceptual clarity rather than rote memorization, including a Special Batch for Navodaya, CHS, and Sainik School entrance exams.',
   experience: '6+ Years Experience',
-  experienceSub: 'Proven Track Record of Excellence',
+  experienceSub: 'B.Tech Mechanical Eng.',
   rating: '4.98',
   specialities: [
-    { text: 'Classes 1st to 12th', tone: 'blue' },
-    { text: 'All Subjects (Maths, Science, English, SST)', tone: 'blue' },
-    { text: 'CBSE & State Boards', tone: 'amber' },
-    { text: 'Concept Foundation', tone: 'green' },
+    { text: 'Maths • Science • Social Studies • English', tone: 'blue' },
+    { text: 'Navodaya, CHS & Sainik School', tone: 'amber' },
+    { text: 'Max 20 Students / Batch', tone: 'green' },
+    { text: 'Mon–Sat + Sunday Test', tone: 'blue' },
   ],
   highlights: [
     {
       icon: 'user',
-      title: 'Personalised 1-on-1 Attention',
-      description: "Targeted lesson pacing adapted to your child's unique grasping speed.",
+      title: 'Personalised Attention (20/Batch)',
+      description: 'Focused lesson pacing at our institute or 1-on-1 home tuition.',
     },
     {
       icon: 'clock',
-      title: 'Flexible Timing & Regular Tests',
-      description: 'Customized session schedule with weekly progress reviews for parents.',
+      title: 'Mon–Sat Classes & Sunday Test',
+      description: 'Consistent schedule with weekly Sunday tests and parent feedback.',
     },
   ],
-  availability: 'Gopalganj & surrounding areas',
+  availability: 'Opposite side of Kailash Hotel, beside Shiv Mandir, Gopalganj – 841428',
 };
 
 export const PARENT_TESTIMONIALS = [
@@ -142,56 +138,54 @@ export const PARENT_TESTIMONIALS = [
     meta: 'Parent of Class 10 CBSE Student • Gopalganj',
     result: '96.2% in Pre-Boards',
     quote:
-      'My son struggled with Trigonometry and Physics numericals. Within 3 months of Sanjeev sir’s structured mentorship, his confidence and test scores transformed completely.',
+      'My son struggled with Maths and Science. With small 20-student batches and Sunday tests under Sanjeev sir, his confidence and scores transformed completely.',
   },
   {
     name: 'Sunita Devi',
-    meta: 'Parent of Class 8 ICSE Student • Ward 14',
-    result: '+24% Score Jump',
+    meta: 'Parent of Entrance Batch Student • Gopalganj',
+    result: 'Navodaya / Sainik Ready',
     quote:
-      'Knowing the tutor is ID and police verified gave our family complete peace of mind. Weekly WhatsApp test reports keep us updated without chasing anyone.',
+      'The special batch for Navodaya, CHS, and Sainik School entrance exams is very disciplined. Weekly Sunday tests keep our child consistently prepared.',
   },
   {
     name: 'Rakesh Tiwari',
-    meta: 'Parent of Class 12 Science Student',
-    result: '94% in Maths & Chem',
+    meta: 'Parent of Class 8 Student • Gopalganj',
+    result: '3-Day Free Demo',
     quote:
-      'Far better than crowded coaching batches. 1-on-1 doubt solving at home saved 2 hours of daily commute and brought real discipline.',
+      'We started with the 3 days free demo classes and loved the clarity in Maths, Science, Social Studies, and English. Best value with just ₹200 registration.',
   },
 ];
 
 export const GRADE_BOARD_OPTIONS = [
+  'Special Batch — Navodaya / CHS / Sainik School',
   'Class 10 — CBSE Board',
-  'Class 12 — CBSE Board',
   'Class 9 — CBSE Board',
-  'Class 11 — CBSE Board',
-  'Class 6–8 — CBSE / ICSE Foundation',
+  'Class 6–8 — Foundation (Maths, Sci, SST, Eng)',
   'Class 1–5 — Primary Mentorship',
-  'Class 10 — ICSE / State Board',
-  'Class 12 — State Board / Science',
-  'NEET / JEE Foundation Track',
+  'Class 10 — State Board',
+  'Class 11–12 — Science / Maths',
 ];
 
 export const FOOTER_COLUMNS = {
   coverageHubs: [
-    'Gopalganj & Surrounding Areas',
-    'Delhi NCR (South Delhi, Gurugram, Noida)',
-    'Bengaluru (Indiranagar, Koramangala)',
-    'Mumbai (South Mumbai, Bandra, Powai)',
-    'Pune & Hyderabad Clusters',
+    'Opposite side of Kailash Hotel',
+    'Beside Shiv Mandir',
+    'Gopalganj – 841428, Bihar',
+    'Coaching Institute Classes',
+    '1-on-1 Home Tuition in Gopalganj',
   ],
   curriculumSpecialities: [
-    'CBSE Class 9 - 12 (Board Prep)',
-    'ICSE & ISC Mathematics & Sciences',
-    'IB DP & Cambridge IGCSE / A-Levels',
-    'IIT-JEE & NEET Foundational Track',
-    'K-8 Conceptual Foundations',
+    'Navodaya, CHS & Sainik School (Special Batch)',
+    'Maths & Science Conceptual Mastery',
+    'Social Studies & English Fluency',
+    'CBSE & State Board Preparation',
+    'Mon–Sat Classes + Sunday Weekly Test',
   ],
   institutionalSafety: [
-    'Government ID & Address Verification',
-    'In-Person Academic Peer Audits',
-    'Monthly Parent Academic Progress Reports',
-    'Dedicated Student Relationship Manager',
-    'Structured Safety & In-Home Protocols',
+    'Max 20 Students Only per Batch',
+    '3 Days Free Demo Classes',
+    '₹200 One-Time Registration Fee',
+    'Weekly Sunday Performance Tests',
+    'Founder-Led (B.Tech Mechanical Eng.)',
   ],
 };

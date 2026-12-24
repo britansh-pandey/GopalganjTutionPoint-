@@ -5,10 +5,13 @@ import com.gopalganjtutorpoint.api.dto.DemoBookingRequest;
 import com.gopalganjtutorpoint.api.dto.TeacherApplicationRequest;
 import com.gopalganjtutorpoint.api.model.CallbackRequest;
 import com.gopalganjtutorpoint.api.model.DemoBooking;
+import com.gopalganjtutorpoint.api.model.InquiryStatus;
 import com.gopalganjtutorpoint.api.model.LeadStatus;
+import com.gopalganjtutorpoint.api.model.ParentInquiry;
 import com.gopalganjtutorpoint.api.model.TeacherApplication;
 import com.gopalganjtutorpoint.api.repository.CallbackRequestRepository;
 import com.gopalganjtutorpoint.api.repository.DemoBookingRepository;
+import com.gopalganjtutorpoint.api.repository.ParentInquiryRepository;
 import com.gopalganjtutorpoint.api.repository.TeacherApplicationRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,16 +24,19 @@ public class InquiryService {
     private final DemoBookingRepository demoBookingRepository;
     private final CallbackRequestRepository callbackRequestRepository;
     private final TeacherApplicationRepository teacherApplicationRepository;
+    private final ParentInquiryRepository parentInquiryRepository;
     private final NotificationService notificationService;
 
     public InquiryService(
             DemoBookingRepository demoBookingRepository,
             CallbackRequestRepository callbackRequestRepository,
             TeacherApplicationRepository teacherApplicationRepository,
+            ParentInquiryRepository parentInquiryRepository,
             NotificationService notificationService) {
         this.demoBookingRepository = demoBookingRepository;
         this.callbackRequestRepository = callbackRequestRepository;
         this.teacherApplicationRepository = teacherApplicationRepository;
+        this.parentInquiryRepository = parentInquiryRepository;
         this.notificationService = notificationService;
     }
 
@@ -42,10 +48,21 @@ public class InquiryService {
         booking.setLocality(request.locality().trim());
 
         DemoBooking saved = demoBookingRepository.save(booking);
+
+        ParentInquiry inquiry = new ParentInquiry();
+        inquiry.setParentName("Parent Inquiry");
+        inquiry.setPhone(saved.getParentPhone());
+        inquiry.setStudentGrade(saved.getGradeBoard());
+        inquiry.setSubjects("All Subjects");
+        inquiry.setPinCode(saved.getLocality());
+        inquiry.setPreferredTiming("Flexible");
+        inquiry.setStatus(InquiryStatus.NEW);
+        inquiry.setNotes("Submitted via public /book-demo form (Demo #" + saved.getId() + ").");
+        parentInquiryRepository.save(inquiry);
         notificationService.notifyOwner(
-                "New ₹99 Demo Booking #" + saved.getId(),
+                "New 3-Day Free Demo Booking #" + saved.getId(),
                 String.format(
-                        "🎓 NEW ₹99 DEMO BOOKING #%d%n" +
+                        "🎓 NEW 3-DAY FREE DEMO BOOKING #%d%n" +
                         "• Board / Class: %s%n" +
                         "• Parent Phone: +91 %s%n" +
                         "• Locality: %s%n" +

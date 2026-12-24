@@ -59,8 +59,12 @@ public class NotificationService {
     }
 
     private void sendBrevoEmailAlert(String subject, String body) {
+        sendEmailTo(ownerEmail, subject, body);
+    }
+
+    public void sendEmailTo(String recipientEmail, String subject, String body) {
         if (brevoApiKey == null || brevoApiKey.isBlank()
-                || ownerEmail == null || ownerEmail.isBlank()) {
+                || recipientEmail == null || recipientEmail.isBlank()) {
             return;
         }
         String sender = (brevoSenderEmail != null && !brevoSenderEmail.isBlank())
@@ -68,11 +72,10 @@ public class NotificationService {
                 : ownerEmail;
         try {
             Map<String, Object> payload = Map.of(
-                    "sender", Map.of("name", "Gopalganj Tutor Point", "email", sender),
-                    "to", List.of(Map.of("email", ownerEmail)),
-                    "subject", "[Gopalganj Tutor Point] " + subject,
-                    "textContent", body
-            );
+                    "sender", Map.of("name", "Perfect House of Learning", "email", sender),
+                    "to", List.of(Map.of("email", recipientEmail)),
+                    "subject", "[Perfect House of Learning] " + subject,
+                    "textContent", body);
             restClient.post()
                     .uri("https://api.brevo.com/v3/smtp/email")
                     .header("api-key", brevoApiKey)
@@ -80,7 +83,7 @@ public class NotificationService {
                     .body(payload)
                     .retrieve()
                     .toBodilessEntity();
-            log.info("Email alert sent via Brevo to {}", ownerEmail);
+            log.info("Email alert sent via Brevo to {}", recipientEmail);
         } catch (Exception ex) {
             log.warn("Failed to send Brevo email alert: {}", ex.getMessage());
         }

@@ -978,8 +978,15 @@
 
 .founder-cta-group {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  align-items: center;
   gap: 10px;
+  flex-shrink: 0;
+}
+
+.founder-cta-group .btn-whatsapp,
+.founder-cta-group .btn-gold {
+  white-space: nowrap;
 }
 
 .btn-whatsapp {

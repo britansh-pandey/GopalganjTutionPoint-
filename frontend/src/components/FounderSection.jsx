@@ -107,8 +107,8 @@ export default function FounderSection({ onBookDemo }) {
 
             <div className="founder-footer">
               <div>
-                <div className="trial-label">In-Home Diagnostic Assessment</div>
-                <div className="trial-price">Trial Class at ₹99</div>
+                <div className="trial-label">One-Time Registration: ₹200</div>
+                <div className="trial-price">3 Days Free Demo Classes</div>
               </div>
 
               <div className="founder-cta-group">
