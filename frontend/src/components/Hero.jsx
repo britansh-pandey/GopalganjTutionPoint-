@@ -18,23 +18,22 @@ export default function Hero({ onBookDemo, onRequestCallback }) {
         <div>
           <div className="hero-pill">
             <span className="live-dot" aria-hidden="true" />
-            <span>Trusted by 4,200+ Discerning Families • Admissions Open</span>
+            <span>Special Batch: Navodaya, CHS &amp; Sainik School Entrance Exams</span>
           </div>
 
           <h1 className="hero-title">
-            Handpicked, Verified{' '}
-            <span className="hero-title-accent serif-accent">Home Tutors</span> at Your Doorstep
+            Coaching Institute &amp;{' '}
+            <span className="hero-title-accent serif-accent">Home Tuition</span> in Gopalganj
           </h1>
 
           <p className="hero-subtitle">
-            Boutique 1-on-1 personalized academic mentorship for CBSE, ICSE, Cambridge &amp; State
-            Boards (Classes 1–12). We pair your child with top 1% subject specialists who travel to
-            your residence.
+            Master Maths, Science, Social Studies &amp; English with Sanjeev Sir (B.Tech Mechanical
+            Eng.). Mon–Sat classes, Weekly Test on Sunday, and only 20 students per batch.
           </p>
 
           <div className="hero-ctas">
             <button type="button" className="btn-gold btn-hero-primary" onClick={onBookDemo}>
-              <span>Book a Demo Class (₹99)</span>
+              <span>Book 3 Days Free Demo</span>
               <ArrowRight size={17} />
             </button>
             <button type="button" className="btn-hero-secondary" onClick={onRequestCallback}>

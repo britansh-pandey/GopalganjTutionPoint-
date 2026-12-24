@@ -52,14 +52,14 @@ export default function BookingBanner() {
           <div>
             <div className="limited-pill">
               <Zap size={13} fill="#fde68a" color="#fde68a" />
-              <span>LIMITED DEMO SLOTS AVAILABLE</span>
+              <span>SPECIAL BATCH: NAVODAYA, CHS &amp; SAINIK SCHOOL</span>
             </div>
             <h2 className="booking-title">
-              Give your child the <span className="serif-accent" style={{ color: '#fbbf24' }}>unfair advantage</span> of dedicated 1-on-1 home mentorship.
+              Book your <span className="serif-accent" style={{ color: '#fbbf24' }}>3 Days Free Demo</span> classes today.
             </h2>
             <p className="booking-subtitle">
-              Book your ₹99 diagnostic demo today. We evaluate conceptual gaps, syllabus pacing, and
-              match an accredited educator within 2 hours.
+              Mon–Sat classes in Maths, Science, Social Studies &amp; English with Weekly Test on
+              Sunday. Only 20 students per batch. One-time registration fee: ₹200.
             </p>
           </div>
 
@@ -122,7 +122,7 @@ export default function BookingBanner() {
               className="btn-gold btn-submit-full"
               disabled={loading}
             >
-              <span>{loading ? 'Matching Tutor...' : 'Get Matched in 2 Hours'}</span>
+              <span>{loading ? 'Booking Demo...' : 'Book 3 Days Free Demo'}</span>
               <Zap size={16} />
             </button>
 

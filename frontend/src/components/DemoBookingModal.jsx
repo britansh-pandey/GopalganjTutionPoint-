@@ -79,11 +79,12 @@ export default function DemoBookingModal({ isOpen, onClose }) {
             <div className="demo-confirmed-icon">
               <CheckCircle2 size={32} color="#059669" />
             </div>
-            <h3 className="modal-title">Demo Session Confirmed!</h3>
+            <h3 className="modal-title">3 Days Free Demo Confirmed!</h3>
             <p className="modal-sub" style={{ marginBottom: '16px' }}>
-              Thank you! We have reserved a ₹99 diagnostic home demo for{' '}
-              <strong>{confirmed.studentName}</strong> ({confirmed.gradeBoard}). Our academic
-              concierge will reach out on <strong>+91 {confirmed.phone}</strong> within 18 minutes.
+              Thank you! We have reserved <strong>3 days of free demo classes</strong> for{' '}
+              <strong>{confirmed.studentName}</strong> ({confirmed.gradeBoard}). We will contact
+              you on <strong>+91 {confirmed.phone}</strong> shortly. (One-time registration fee on
+              enrollment: ₹200.)
             </p>
             <button type="button" className="btn-gold btn-submit-full" onClick={resetAndClose}>
               Done
@@ -93,11 +94,12 @@ export default function DemoBookingModal({ isOpen, onClose }) {
           <>
             <div className="modal-eyebrow">
               <Sparkles size={13} />
-              <span>₹99 DIAGNOSTIC HOME DEMO</span>
+              <span>3 DAYS FREE DEMO • ₹200 ONE-TIME REGISTRATION</span>
             </div>
-            <h3 className="modal-title">Book a 1-on-1 Demo Class</h3>
+            <h3 className="modal-title">Book 3 Days Free Demo</h3>
             <p className="modal-sub">
-              Select your board and class to get matched with a verified home tutor in 2 hours.
+              Mon–Sat classes (Maths, Science, Social Studies, English) • Weekly Sunday Test • Max
+              20 students/batch.
             </p>
 
             <form onSubmit={handleSubmit}>
@@ -175,7 +177,7 @@ export default function DemoBookingModal({ isOpen, onClose }) {
               {error && <div className="form-feedback error">{error}</div>}
 
               <button type="submit" className="btn-gold btn-submit-full" disabled={loading}>
-                {loading ? 'Confirming Slot...' : 'Confirm ₹99 Demo Slot'}
+                {loading ? 'Confirming Slot...' : 'Book 3 Days Free Demo'}
               </button>
             </form>
           </>
