@@ -39,10 +39,14 @@ public class SecurityConfig {
                                 "/api/auth/login",
                                 "/api/auth/set-password",
                                 "/api/health",
+                                "/api/demo-bookings",
                                 "/api/demo-bookings/**",
+                                "/api/callbacks",
                                 "/api/callbacks/**",
+                                "/api/teachers",
                                 "/api/teachers/**",
-                                "/h2-console/**"
+                                "/h2-console/**",
+                                "/error"
                         ).permitAll()
                         .requestMatchers("/api/admin/**").hasAuthority("ROLE_ADMIN")
                         .requestMatchers("/api/parent/**").hasAuthority("ROLE_PARENT")
