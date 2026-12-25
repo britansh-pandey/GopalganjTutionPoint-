@@ -13,6 +13,8 @@ public class CorsConfig implements WebMvcConfigurer {
                 .allowedOriginPatterns(
                         "http://localhost:5173",
                         "http://127.0.0.1:5173",
+                        "https://perfecthouseoflearning.vercel.app",
+                        "https://perfecthouseoflearning-*.vercel.app",
                         "https://gopalganj-tution-point.vercel.app",
                         "https://gopalganj-tution-point-*.vercel.app"
                 )
