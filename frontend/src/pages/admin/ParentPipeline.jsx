@@ -42,7 +42,7 @@ const COLUMNS = [
     dotClass: 'demo_scheduled',
     emptyIcon: Calendar,
     emptyTitle: 'No demos scheduled',
-    emptyHint: 'Click Schedule Demo on a new lead',
+    emptyHint: 'Click Schedule on a new lead',
   },
   {
     id: 'ENROLLED',
@@ -62,8 +62,9 @@ const COLUMNS = [
   },
 ];
 
-export default function ParentPipeline() {
+export default function ParentPipeline({ addLeadTrigger = 0 }) {
   const [viewMode, setViewMode] = useState('kanban');
+  const [activeStage, setActiveStage] = useState('NEW');
   const [inquiries, setInquiries] = useState([]);
   const [search, setSearch] = useState('');
   const [batchFilter, setBatchFilter] = useState('ALL');
@@ -92,6 +93,13 @@ export default function ParentPipeline() {
   useEffect(() => {
     loadInquiries();
   }, [loadInquiries]);
+
+  useEffect(() => {
+    if (addLeadTrigger > 0) {
+      setSelectedInquiry(null);
+      setDrawerOpen(true);
+    }
+  }, [addLeadTrigger]);
 
   const filterOptions = useMemo(() => {
     const batches = new Set();
@@ -171,278 +179,299 @@ export default function ParentPipeline() {
     setTimeout(() => setCopiedLink(false), 2000);
   };
 
+  const renderColumnContent = (col, colItems) => {
+    const EmptyIcon = col.emptyIcon;
+    if (colItems.length === 0) {
+      return (
+        <div className="adm-empty-card">
+          <div className={`adm-empty-icon ${col.dotClass}`}>
+            <EmptyIcon size={22} />
+          </div>
+          <div className="adm-empty-title">{col.emptyTitle}</div>
+          <div className="adm-empty-hint">{col.emptyHint}</div>
+          {col.emptyCta && (
+            <button type="button" className="adm-empty-cta" onClick={handleOpenCreate}>
+              {col.emptyCta}
+            </button>
+          )}
+        </div>
+      );
+    }
+
+    return (
+      <div className="adm-cards-list">
+        {colItems.map((item) => (
+          <div
+            key={item.id}
+            className={`adm-lead-card accent-${col.dotClass}`}
+            onClick={() => handleOpenEdit(item)}
+          >
+            <div className="adm-lead-top">
+              <strong className="adm-lead-name">{item.parentName || 'Parent Inquiry'}</strong>
+              <span className={`adm-status-pill ${col.dotClass}`}>{col.label}</span>
+            </div>
+
+            <div className="adm-lead-tags">
+              <span className="adm-lead-tag">{item.studentGrade || 'Grade TBD'}</span>
+              {item.subjects && <span className="adm-lead-tag">{item.subjects}</span>}
+            </div>
+
+            <div className="adm-lead-meta">
+              <MapPin size={12} />
+              <span>
+                {item.pinCode || 'Gopalganj'} • {item.preferredTiming || 'Flexible'}
+              </span>
+            </div>
+
+            <div className="adm-lead-actions" onClick={(e) => e.stopPropagation()}>
+              <a href={`tel:+91${item.phone}`} className="adm-lead-btn" aria-label="Call parent">
+                <Phone size={13} />
+                <span>Call</span>
+              </a>
+              {item.status === 'NEW' ? (
+                <button
+                  type="button"
+                  className="adm-lead-btn whatsapp"
+                  onClick={() => handleChangeStatus(item.id, 'DEMO_SCHEDULED', item)}
+                >
+                  <MessageCircle size={13} />
+                  <span>Schedule</span>
+                </button>
+              ) : (
+                <a
+                  href={`https://wa.me/91${item.phone}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="adm-lead-btn whatsapp"
+                  aria-label="WhatsApp parent"
+                >
+                  <MessageCircle size={13} />
+                  <span>WhatsApp</span>
+                </a>
+              )}
+            </div>
+          </div>
+        ))}
+
+        <button type="button" className="adm-inline-add" onClick={handleOpenCreate}>
+          + Add lead
+        </button>
+      </div>
+    );
+  };
+
+  const activeCol = COLUMNS.find((c) => c.id === activeStage) || COLUMNS[0];
+  const activeColItems = filteredInquiries.filter((item) => item.status === activeCol.id);
+
   return (
-    <div className="pipeline-wrap">
-      {/* KPI Summary Cards */}
-      <div className="kpi-grid">
-        <div className="kpi-card">
-          <div>
-            <div className="kpi-label">Total Inquiries</div>
-            <div className="kpi-value">{stats.total}</div>
-            <div className="kpi-sub">
+    <div className="adm-pipeline">
+      {/* KPI Grid: 2x2 on Mobile, 4 Columns on Desktop */}
+      <section className="adm-kpi-grid" aria-label="Pipeline metrics">
+        <div className="adm-kpi-card">
+          <div className="adm-kpi-info">
+            <div className="adm-kpi-label">Total Inquiries</div>
+            <div className="adm-kpi-value">{stats.total}</div>
+            <div className="adm-kpi-sub">
               {stats.total === 0 ? 'Ready to capture leads' : 'Across all pipeline stages'}
             </div>
           </div>
-          <div className="kpi-icon amber">
+          <div className="adm-kpi-icon">
             <MessageSquare size={18} />
           </div>
         </div>
 
-        <div className="kpi-card">
-          <div>
-            <div className="kpi-label">Demos This Week</div>
-            <div className="kpi-value">{stats.demos}</div>
-            <div className="kpi-sub">
+        <div className="adm-kpi-card">
+          <div className="adm-kpi-info">
+            <div className="adm-kpi-label">Demos This Week</div>
+            <div className="adm-kpi-value">{stats.demos}</div>
+            <div className="adm-kpi-sub">
               {stats.demos === 0 ? 'No demos booked' : `${stats.demos} scheduled`}
             </div>
           </div>
-          <div className="kpi-icon amber">
+          <div className="adm-kpi-icon">
             <CalendarCheck size={18} />
           </div>
         </div>
 
-        <div className="kpi-card">
-          <div>
-            <div className="kpi-label">Conversion Rate</div>
-            <div className="kpi-value">{stats.conversion}</div>
-            <div className="kpi-sub">
+        <div className="adm-kpi-card">
+          <div className="adm-kpi-info">
+            <div className="adm-kpi-label">Conversion Rate</div>
+            <div className="adm-kpi-value">{stats.conversion}</div>
+            <div className="adm-kpi-sub">
               {stats.enrolled === 0 ? 'Unlocks after first enroll' : `${stats.enrolled} enrolled`}
             </div>
           </div>
-          <div className="kpi-icon amber">
+          <div className="adm-kpi-icon">
             <TrendingUp size={18} />
           </div>
         </div>
 
-        <div className="kpi-card">
-          <div>
-            <div className="kpi-label">Pending Follow-up</div>
-            <div className="kpi-value">{stats.pending}</div>
-            <div className={`kpi-sub ${stats.pending === 0 ? 'ok' : 'warn'}`}>
+        <div className="adm-kpi-card">
+          <div className="adm-kpi-info">
+            <div className="adm-kpi-label">Pending Follow-up</div>
+            <div className="adm-kpi-value">{stats.pending}</div>
+            <div className={`adm-kpi-sub ${stats.pending === 0 ? 'ok' : 'warn'}`}>
               {stats.pending === 0 ? 'All caught up!' : 'Requires action today'}
             </div>
           </div>
-          <div className="kpi-icon amber">
+          <div className="adm-kpi-icon">
             <AlertCircle size={18} />
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Filter & View Toolbar */}
-      <div className="pipeline-toolbar">
-        <div className="pipeline-filters">
-          <div className="pipeline-search">
-            <Search size={16} className="login-input-icon" />
-            <input
-              type="text"
-              className="form-control login-input"
-              placeholder="Search parent, phone, grade, or pincode..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
-          </div>
-
-          <select
-            className="filter-select"
-            value={batchFilter}
-            onChange={(e) => setBatchFilter(e.target.value)}
-          >
-            <option value="ALL">All Batches</option>
-            {filterOptions.batches.map((b) => (
-              <option key={b} value={b}>{b}</option>
-            ))}
-          </select>
-
-          <select
-            className="filter-select"
-            value={subjectFilter}
-            onChange={(e) => setSubjectFilter(e.target.value)}
-          >
-            <option value="ALL">Subject</option>
-            {filterOptions.subjects.map((s) => (
-              <option key={s} value={s}>{s}</option>
-            ))}
-          </select>
-
-          <select
-            className="filter-select"
-            value={areaFilter}
-            onChange={(e) => setAreaFilter(e.target.value)}
-          >
-            <option value="ALL">Area</option>
-            {filterOptions.areas.map((a) => (
-              <option key={a} value={a}>{a}</option>
-            ))}
-          </select>
+      {/* Search, Filters & View Toggle */}
+      <div className="adm-toolbar">
+        <div className="adm-search-wrap">
+          <Search size={16} className="adm-search-icon" />
+          <input
+            type="text"
+            className="adm-search-input"
+            placeholder="Search parent, phone, grade, or pincode..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
         </div>
 
-        <div className="pipeline-actions">
-          <div className="view-toggle" role="group" aria-label="View mode">
+        <div className="adm-controls-row">
+          <div className="adm-filters-scroll">
+            <select
+              className="adm-filter-select"
+              value={batchFilter}
+              onChange={(e) => setBatchFilter(e.target.value)}
+            >
+              <option value="ALL">All Batches</option>
+              {filterOptions.batches.map((b) => (
+                <option key={b} value={b}>
+                  {b}
+                </option>
+              ))}
+            </select>
+
+            <select
+              className="adm-filter-select"
+              value={subjectFilter}
+              onChange={(e) => setSubjectFilter(e.target.value)}
+            >
+              <option value="ALL">Subject</option>
+              {filterOptions.subjects.map((s) => (
+                <option key={s} value={s}>
+                  {s}
+                </option>
+              ))}
+            </select>
+
+            <select
+              className="adm-filter-select"
+              value={areaFilter}
+              onChange={(e) => setAreaFilter(e.target.value)}
+            >
+              <option value="ALL">Area</option>
+              {filterOptions.areas.map((a) => (
+                <option key={a} value={a}>
+                  {a}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="adm-view-toggle" role="group" aria-label="View mode">
             <button
               type="button"
-              className={`view-toggle-btn ${viewMode === 'kanban' ? 'active' : ''}`}
+              className={`adm-toggle-btn ${viewMode === 'kanban' ? 'active' : ''}`}
               onClick={() => setViewMode('kanban')}
             >
-              <LayoutGrid size={15} />
+              <LayoutGrid size={14} />
               <span>Kanban</span>
             </button>
             <button
               type="button"
-              className={`view-toggle-btn ${viewMode === 'table' ? 'active' : ''}`}
+              className={`adm-toggle-btn ${viewMode === 'table' ? 'active' : ''}`}
               onClick={() => setViewMode('table')}
             >
-              <List size={15} />
+              <List size={14} />
               <span>Table</span>
             </button>
           </div>
 
-          <button type="button" className="btn-gold" onClick={handleOpenCreate}>
+          <button type="button" className="adm-desktop-add-btn" onClick={handleOpenCreate}>
             <Plus size={15} />
             <span>Add Lead</span>
           </button>
         </div>
       </div>
 
-      {/* Quick Start Bar (shown when empty) */}
-      {!loading && inquiries.length === 0 && (
-        <div className="quickstart-bar">
-          <span className="quickstart-label">Quick start:</span>
-          <button type="button" className="quickstart-chip" onClick={handleOpenCreate}>
-            <Plus size={14} />
-            <span>Add first lead</span>
-          </button>
-          <button type="button" className="quickstart-chip" onClick={handleCopyFormLink}>
-            {copiedLink ? <Check size={14} /> : <Link2 size={14} />}
-            <span>{copiedLink ? 'Link copied!' : 'Copy inquiry form link'}</span>
-          </button>
-        </div>
-      )}
+      {/* Quick Start Banner */}
+      <div className="adm-quickstart">
+        <span className="adm-quickstart-label">Quick start:</span>
+        <button type="button" className="adm-quickstart-chip" onClick={handleOpenCreate}>
+          <Plus size={13} />
+          <span>Add first lead</span>
+        </button>
+        <button type="button" className="adm-quickstart-chip" onClick={handleCopyFormLink}>
+          {copiedLink ? <Check size={13} /> : <Link2 size={13} />}
+          <span>{copiedLink ? 'Link copied!' : 'Copy inquiry form link'}</span>
+        </button>
+      </div>
 
-      {error && (
-        <div className="form-feedback error" style={{ marginBottom: 16 }}>
-          {error}
-        </div>
-      )}
+      {error && <div className="adm-error-box">{error}</div>}
 
       {loading ? (
-        <div className="portal-card" style={{ textAlign: 'center', color: 'var(--text-muted)' }}>
-          Loading parent inquiries...
-        </div>
+        <div className="adm-card adm-loading">Loading parent inquiries...</div>
       ) : viewMode === 'kanban' ? (
-        <div className="kanban-grid">
-          {COLUMNS.map((col) => {
-            const colItems = filteredInquiries.filter((item) => item.status === col.id);
-            const EmptyIcon = col.emptyIcon;
-            return (
-              <div key={col.id} className="kanban-column">
-                <div className="kanban-col-header">
-                  <span className="kanban-col-title-wrap">
-                    <span className={`kanban-dot ${col.dotClass}`} />
-                    <span className="kanban-col-title">{col.label}</span>
-                  </span>
-                  <span className="kanban-col-count">{colItems.length}</span>
+        <>
+          {/* Mobile Tabbed Stage View (< 1024px) */}
+          <div className="adm-mobile-kanban">
+            <div className="adm-stage-tabs" role="tablist" aria-label="Pipeline stages">
+              {COLUMNS.map((col) => {
+                const count = filteredInquiries.filter((i) => i.status === col.id).length;
+                const isActive = activeStage === col.id;
+                return (
+                  <button
+                    key={col.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    className={`adm-stage-tab ${col.dotClass} ${isActive ? 'active' : ''}`}
+                    onClick={() => setActiveStage(col.id)}
+                  >
+                    <span className={`adm-dot ${col.dotClass}`} />
+                    <span>{col.label}</span>
+                    <span className="adm-tab-count">{count}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="adm-mobile-stage-panel">
+              {renderColumnContent(activeCol, activeColItems)}
+            </div>
+          </div>
+
+          {/* Desktop 4-Column Kanban (>= 1024px) */}
+          <div className="adm-desktop-kanban">
+            {COLUMNS.map((col) => {
+              const colItems = filteredInquiries.filter((i) => i.status === col.id);
+              return (
+                <div key={col.id} className="adm-kanban-col">
+                  <div className="adm-kanban-col-head">
+                    <span className="adm-col-title-wrap">
+                      <span className={`adm-dot ${col.dotClass}`} />
+                      <span className="adm-col-title">{col.label}</span>
+                    </span>
+                    <span className="adm-col-count">{colItems.length}</span>
+                  </div>
+                  <div className="adm-kanban-col-body">
+                    {renderColumnContent(col, colItems)}
+                  </div>
                 </div>
-
-                <div className="kanban-col-body">
-                  {colItems.length === 0 ? (
-                    <div className="kanban-empty-card">
-                      <div className={`kanban-empty-icon ${col.dotClass}`}>
-                        <EmptyIcon size={20} />
-                      </div>
-                      <div className="kanban-empty-title">{col.emptyTitle}</div>
-                      <div className="kanban-empty-hint">{col.emptyHint}</div>
-                      {col.emptyCta && (
-                        <button
-                          type="button"
-                          className="kanban-empty-cta"
-                          onClick={handleOpenCreate}
-                        >
-                          {col.emptyCta}
-                        </button>
-                      )}
-                    </div>
-                  ) : (
-                    <>
-                      {colItems.map((item) => (
-                        <div
-                          key={item.id}
-                          className={`kanban-card accent-${col.dotClass}`}
-                          onClick={() => handleOpenEdit(item)}
-                        >
-                          <div className="kanban-card-top">
-                            <strong className="kanban-card-name">
-                              {item.parentName || 'Parent Inquiry'}
-                            </strong>
-                            <span className={`status-pill ${col.dotClass}`}>
-                              {col.label}
-                            </span>
-                          </div>
-
-                          <div className="kanban-chips">
-                            <span className="kanban-tag">{item.studentGrade || 'Grade TBD'}</span>
-                            {item.subjects && <span className="kanban-tag">{item.subjects}</span>}
-                          </div>
-
-                          <div className="kanban-card-foot">
-                            <span className="kanban-pin">
-                              <MapPin size={12} />
-                              {item.pinCode || 'Gopalganj'} • {item.preferredTiming || 'Flexible'}
-                            </span>
-                          </div>
-
-                          <div
-                            className="kanban-quick-actions"
-                            onClick={(e) => e.stopPropagation()}
-                          >
-                            <a
-                              href={`tel:+91${item.phone}`}
-                              className="kanban-action-btn"
-                              aria-label="Call parent"
-                            >
-                              <Phone size={13} />
-                              <span>Call</span>
-                            </a>
-                            {item.status === 'NEW' ? (
-                              <button
-                                type="button"
-                                className="kanban-action-btn whatsapp"
-                                onClick={() => handleChangeStatus(item.id, 'DEMO_SCHEDULED', item)}
-                              >
-                                <MessageCircle size={13} />
-                                <span>Schedule</span>
-                              </button>
-                            ) : (
-                              <a
-                                href={`https://wa.me/91${item.phone}`}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="kanban-action-btn whatsapp"
-                                aria-label="WhatsApp parent"
-                              >
-                                <MessageCircle size={13} />
-                              </a>
-                            )}
-                          </div>
-                        </div>
-                      ))}
-
-                      <button
-                        type="button"
-                        className="kanban-drop-add"
-                        onClick={handleOpenCreate}
-                      >
-                        + Add lead
-                      </button>
-                    </>
-                  )}
-                </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        </>
       ) : (
-        <div className="portal-card table-scroll">
-          <table className="pipeline-table">
+        <div className="adm-card adm-table-wrap">
+          <table className="adm-table">
             <thead>
               <tr>
                 <th>Parent</th>
@@ -457,21 +486,23 @@ export default function ParentPipeline() {
             <tbody>
               {filteredInquiries.length === 0 ? (
                 <tr>
-                  <td colSpan={7} style={{ textAlign: 'center', color: 'var(--text-muted)' }}>
+                  <td colSpan={7} className="adm-table-empty">
                     No parent inquiries found.
                   </td>
                 </tr>
               ) : (
                 filteredInquiries.map((item) => (
                   <tr key={item.id} onClick={() => handleOpenEdit(item)}>
-                    <td><strong>{item.parentName || 'Parent Inquiry'}</strong></td>
+                    <td>
+                      <strong>{item.parentName || 'Parent Inquiry'}</strong>
+                    </td>
                     <td>+91 {item.phone}</td>
                     <td>{item.studentGrade || '—'}</td>
                     <td>{item.subjects || '—'}</td>
                     <td>{item.pinCode || '—'}</td>
                     <td>{item.preferredTiming || '—'}</td>
                     <td>
-                      <span className={`status-pill ${item.status?.toLowerCase()}`}>
+                      <span className={`adm-status-pill ${item.status?.toLowerCase()}`}>
                         {COLUMNS.find((c) => c.id === item.status)?.label || item.status}
                       </span>
                     </td>
