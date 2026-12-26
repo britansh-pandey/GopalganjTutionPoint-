@@ -1453,12 +1453,24 @@
     align-items: flex-start;
   }
 
+  .founder-cta-group {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .founder-cta-group .btn-whatsapp,
+  .founder-cta-group .btn-gold {
+    width: 100%;
+    justify-content: center;
+  }
+
   .booking-banner {
     padding: 30px 20px;
   }
 
   .founder-info-col {
     padding: 24px 20px;
+    min-width: 0;
   }
 }
 
