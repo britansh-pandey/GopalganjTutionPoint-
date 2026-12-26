@@ -1057,6 +1057,18 @@
   color: #15803d;
 }
 
+.adm-lead-btn.remove {
+  grid-column: 1 / -1;
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+.adm-lead-btn.remove:hover {
+  background: #fee2e2;
+  border-color: #fca5a5;
+}
+
 .adm-inline-add {
   width: 100%;
   border: 1.5px dashed #d6d1c4;
@@ -1220,14 +1232,109 @@
   }
 
   .adm-sidebar {
-    width: 240px;
+    width: 72px;
     transform: translateX(0);
     box-shadow: none;
     border-right: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 20px 12px;
+    overflow: hidden;
+    transition: width 0.24s ease, padding 0.24s ease, box-shadow 0.24s ease;
+  }
+
+  .adm-sidebar:hover {
+    width: 240px;
+    padding: 20px 16px;
+    box-shadow: 12px 0 32px rgba(0, 0, 0, 0.22);
+  }
+
+  .adm-sidebar .adm-brand-text,
+  .adm-sidebar .adm-nav-btn span,
+  .adm-sidebar .adm-user-pill,
+  .adm-sidebar .adm-footer-btn span {
+    opacity: 0;
+    width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: opacity 0.16s ease, width 0.16s ease;
+  }
+
+  .adm-sidebar:hover .adm-brand-text,
+  .adm-sidebar:hover .adm-nav-btn span,
+  .adm-sidebar:hover .adm-user-pill,
+  .adm-sidebar:hover .adm-footer-btn span {
+    opacity: 1;
+    width: auto;
+  }
+
+  .adm-sidebar .adm-brand,
+  .adm-sidebar .adm-nav-btn,
+  .adm-sidebar .adm-footer-btn {
+    justify-content: center;
+    gap: 0;
+    padding: 0;
+    margin: 0 auto;
+  }
+
+  .adm-sidebar .adm-nav-btn,
+  .adm-sidebar .adm-footer-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+  }
+
+  .adm-sidebar .adm-nav-btn svg,
+  .adm-sidebar .adm-footer-btn svg {
+    flex-shrink: 0;
+    transition: transform 0.16s ease, color 0.16s ease;
+  }
+
+  .adm-sidebar .adm-nav-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+  }
+
+  .adm-sidebar .adm-nav-btn:hover svg,
+  .adm-sidebar .adm-footer-btn:hover svg {
+    transform: scale(1.12);
+    color: #f5b82e;
+  }
+
+  .adm-sidebar .adm-nav-btn:active,
+  .adm-sidebar .adm-footer-btn:active {
+    transform: scale(0.94);
+  }
+
+  .adm-sidebar .adm-nav-btn.active {
+    position: relative;
+    background: rgba(245, 184, 46, 0.18);
+    color: #f5b82e;
+    border: 1px solid rgba(245, 184, 46, 0.35);
+    box-shadow: 0 4px 14px rgba(245, 184, 46, 0.16);
+  }
+
+  .adm-sidebar .adm-footer-btn:hover {
+    background: rgba(245, 184, 46, 0.12);
+    border-color: rgba(245, 184, 46, 0.4);
+    color: #f5b82e;
+  }
+
+  .adm-sidebar:hover .adm-brand,
+  .adm-sidebar:hover .adm-nav-btn,
+  .adm-sidebar:hover .adm-footer-btn {
+    justify-content: flex-start;
+    gap: 11px;
+    width: 100%;
+    padding: 0 13px;
+    margin: 0;
+  }
+
+  .adm-sidebar:hover .adm-footer-btn {
+    justify-content: center;
   }
 
   .adm-main {
-    margin-left: 240px;
+    margin-left: 72px;
     padding: 32px;
   }
 
@@ -1362,5 +1469,55 @@
 
   .portal-stats-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Desktop icon-only collapsible sidebar for Parent & Teacher portals */
+@media (min-width: 901px) {
+  .portal-sidebar {
+    width: 72px;
+    padding: 22px 12px;
+    overflow: hidden;
+    transition: width 0.24s ease, padding 0.24s ease, box-shadow 0.24s ease;
+  }
+
+  .portal-sidebar:hover {
+    width: 240px;
+    padding: 22px 16px;
+    box-shadow: 12px 0 32px rgba(0, 0, 0, 0.22);
+  }
+
+  .portal-sidebar .brand-text,
+  .portal-sidebar .portal-nav-btn span,
+  .portal-sidebar .user-session-pill,
+  .portal-sidebar .btn-session-link span {
+    opacity: 0;
+    width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: opacity 0.16s ease, width 0.16s ease;
+  }
+
+  .portal-sidebar:hover .brand-text,
+  .portal-sidebar:hover .portal-nav-btn span,
+  .portal-sidebar:hover .user-session-pill,
+  .portal-sidebar:hover .btn-session-link span {
+    opacity: 1;
+    width: auto;
+  }
+
+  .portal-sidebar .brand,
+  .portal-sidebar .portal-nav-btn,
+  .portal-sidebar .btn-session-link {
+    justify-content: center;
+  }
+
+  .portal-sidebar:hover .brand,
+  .portal-sidebar:hover .portal-nav-btn {
+    justify-content: flex-start;
+  }
+
+  .portal-main {
+    margin-left: 72px;
   }
 }

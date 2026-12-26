@@ -1694,6 +1694,54 @@
   }
 }
 
+@media (min-width: 901px) {
+  .sidebar {
+    width: 76px;
+    padding: 26px 12px;
+    overflow-x: hidden;
+    transition: width 0.24s ease, padding 0.24s ease, box-shadow 0.24s ease;
+  }
+
+  .sidebar:hover {
+    width: 264px;
+    padding: 26px 18px;
+    box-shadow: 12px 0 36px rgba(0, 0, 0, 0.28);
+  }
+
+  .sidebar .brand-text,
+  .sidebar .sidebar-link span,
+  .sidebar .sidebar-phone span,
+  .sidebar .sidebar-auth-block {
+    opacity: 0;
+    width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: opacity 0.16s ease, width 0.16s ease;
+  }
+
+  .sidebar:hover .brand-text,
+  .sidebar:hover .sidebar-link span,
+  .sidebar:hover .sidebar-phone span,
+  .sidebar:hover .sidebar-auth-block {
+    opacity: 1;
+    width: auto;
+  }
+
+  .sidebar .brand,
+  .sidebar .sidebar-link {
+    justify-content: center;
+  }
+
+  .sidebar:hover .brand,
+  .sidebar:hover .sidebar-link {
+    justify-content: flex-start;
+  }
+
+  .app-content {
+    margin-left: 76px;
+  }
+}
+
 @media (max-width: 900px) {
   .app-content {
     margin-left: 0;

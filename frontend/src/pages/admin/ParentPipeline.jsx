@@ -14,6 +14,7 @@ import {
   Phone,
   Plus,
   Search,
+  Trash2,
   TrendingUp,
   UserPlus,
 } from 'lucide-react';
@@ -248,6 +249,16 @@ export default function ParentPipeline({ addLeadTrigger = 0 }) {
                   <MessageCircle size={13} />
                   <span>WhatsApp</span>
                 </a>
+              )}
+              {(item.status === 'NEW' || item.status === 'DEMO_SCHEDULED') && (
+                <button
+                  type="button"
+                  className="adm-lead-btn remove"
+                  onClick={() => handleChangeStatus(item.id, 'CLOSED', item)}
+                >
+                  <Trash2 size={13} />
+                  <span>Remove Lead</span>
+                </button>
               )}
             </div>
           </div>
